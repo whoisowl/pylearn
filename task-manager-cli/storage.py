@@ -16,13 +16,15 @@ class Storage:
             writer.writeheader()
 
             for task in tasks:
-                writer.writerow({
-                    "id": task.id,
-                    "name": task.name,
-                    "description": task.description,
-                    "priority": task.priority,
-                    "completed": task.completed
-                })
+                writer.writerow(
+                    {
+                        "id": task.id,
+                        "name": task.name,
+                        "description": task.description,
+                        "priority": task.priority,
+                        "completed": task.completed,
+                    }
+                )
 
     def load_tasks(self):
         tasks = []
@@ -37,7 +39,7 @@ class Storage:
                         row["name"],
                         row["description"],
                         row["priority"],
-                        row["completed"].lower() == "true"
+                        row["completed"].lower() == "true",
                     )
 
                     tasks.append(task)
